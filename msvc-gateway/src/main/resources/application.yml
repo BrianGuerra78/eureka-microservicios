@@ -1,0 +1,16 @@
+spring:
+    cloud:
+        gateway:
+            server:
+                webflux:
+                    routes:
+                        - id: msvc-products
+                          uri: lb://msvc-products
+                          predicates:
+                            - Path=/api/products,/api/products/**
+                        - id: msvc-items
+                          uri: lb://msvc-items
+                          predicates:
+                            - Path=/api/items,/api/items/**
+                          filters:
+                            - StripPrefix=2
