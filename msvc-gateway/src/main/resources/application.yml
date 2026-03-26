@@ -8,9 +8,27 @@ spring:
                           uri: lb://msvc-products
                           predicates:
                             - Path=/api/products,/api/products/**
+                            #- Header=token, 12345
+                            #- Header=token, \d+
+                            #- Method=GET, POST
+                            #- Query=color, verde
+                            #- Cookie=color, azul
+                          filters:
+                            - StripPrefix=2
+                            - name: SampleCookie
+                              args:
+                                message: "Hello mensaje personalizado para productos!"
+                                name: "user"
+                                value: "Brian"
+                            #(forma2)- SampleCookie = message: "Hello mensaje personalizado para productos!",name: "user",value: "Brian"
+                            #- Ejemplo3 = message: "Hello mensaje personalizado para productos!",name: "user",value: "Brian"
                         - id: msvc-items
                           uri: lb://msvc-items
                           predicates:
                             - Path=/api/items,/api/items/**
                           filters:
                             - StripPrefix=2
+                            - AddRequestHeader=token-request, "Hello mensaje personalizado para items!"
+                            - AddResponseHeader=token-response, "Hello mensaje personalizado para items!"
+                            - AddRequestParameter=name, Brian
+                            - SetResponseHeader=Content-Type, text/plain 

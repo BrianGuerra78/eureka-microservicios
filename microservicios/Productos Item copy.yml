@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: http://localhost:8090/api/products
+  url: http://localhost:8090/api/items
   auth: inherit
 
 settings:
